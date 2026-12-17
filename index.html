@@ -227,7 +227,7 @@ function total(){let t=0,all=true;lines().forEach(({it,n})=>{if(PRICE[it.n]!=nul
 function message(){
   let m="Hola, quiero cotizar la renta para mi evento:\n\n"+lines().map(({it,n})=>`• ${n} x ${it.n}`).join("\n");
   const f=form;if(f.fecha){const[a,b,c]=f.fecha.split("-");m+=`\n\nFecha del evento: ${c}/${b}/${a}`}
-  if(f.inv)m+=`\nInvitados: ${f.inv}`;if(f.lugar)m+=`\nLugar: ${f.lugar}`;if(f.nota)m+=`\nComentarios: ${f.nota}`;
+  if(f.lugar)m+=`\nLugar: ${f.lugar}`;if(f.nota)m+=`\nComentarios: ${f.nota}`;
   return m+"\n\n¿Tienen disponibilidad?"}
 function drawCart(){
   const L=lines(),{t,all}=total();
@@ -235,7 +235,7 @@ function drawCart(){
   $("#cartBody").innerHTML=`<div class="ch"><h3>Mi cotización</h3><p>Revisa tu lista y envíala por WhatsApp.</p></div>`+
   L.map(({it,n})=>`<div class="li"><span>${imgTag(it).replace("<img ",'<img style="width:56px;height:56px" ')}</span><div><b>${esc(it.n)}</b><small>${esc(it.sec)}</small></div><div class="step"><button data-dec="${it.id}" aria-label="Quitar uno">−</button><output>${n}</output><button data-inc="${it.id}" aria-label="Agregar uno">+</button></div></div>`).join("")+
   `<div class="tot">Te enviamos el precio y confirmamos disponibilidad por WhatsApp. El precio no incluye montaje.</div>
-  <div class="fm"><label>Fecha del evento<input type="date" id="f-fecha" value="${esc(form.fecha||"")}"></label><label>Invitados<input type="number" inputmode="numeric" min="1" id="f-inv" value="${esc(form.inv||"")}"></label><label class="w">Lugar del evento<input id="f-lugar" value="${esc(form.lugar||"")}" placeholder="Colonia o salón"></label><label class="w">Comentarios (opcional)<input id="f-nota" value="${esc(form.nota||"")}" placeholder="Ej. mantel blanco para todas las mesas"></label></div>
+  <div class="fm"><label class="w">Fecha del evento<input type="date" id="f-fecha" value="${esc(form.fecha||"")}"></label><label class="w">Lugar del evento<input id="f-lugar" value="${esc(form.lugar||"")}" placeholder="Colonia o salón"></label><label class="w">Comentarios (opcional)<input id="f-nota" value="${esc(form.nota||"")}" placeholder="Ej. mantel blanco para todas las mesas"></label></div>
   <div class="sendr"><a class="btn g" id="send" target="_blank" rel="noopener" href="${wa(message())}">Enviar por WhatsApp</a><button class="btn o" data-clear>Vaciar lista</button></div>`}
 document.addEventListener("input",e=>{
   if(e.target.id=="q"){q=e.target.value.trim();render();return}
